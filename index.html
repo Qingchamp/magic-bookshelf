@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ระบบชั้นหนังสือ | ห้องเรียนดิจิทัล</title>
+
+<style>
+/* =========================================================
+   MAGIC LIBRARY UI
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --gold: #d9a441;
+    --gold-light: #f2cf75;
+    --gold-dark: #80551d;
+
+    --wood-dark: #160d07;
+    --wood: #2b160a;
+    --wood-light: #513019;
+
+    --parchment: #e9d3a4;
+    --parchment-light: #f7e9c8;
+
+    --black: #090706;
+    --panel: #120b07;
+
+    --text: #f4e5bd;
+}
+
+body {
+    font-family: "Noto Serif Thai", serif;
+    color: var(--text);
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(8, 5, 3, 0.78),
+            rgba(8, 5, 3, 0.92)
+        ),
+        radial-gradient(
+            circle at center,
+            #4a2a12 0%,
+            #160c06 55%,
+            #050302 100%
+        );
+
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   BACKGROUND PARTICLES
+   ========================================================= */
+
+.magic-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.magic-particles span {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    background: #f4d477;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px #ffd96a,
+        0 0 16px #d59d31;
+
+    animation: floatMagic 5s infinite ease-in-out;
+}
+
+.magic-particles span:nth-child(1) {
+    left: 10%;
+    top: 20%;
+}
+
+.magic-particles span:nth-child(2) {
+    left: 30%;
+    top: 70%;
+    animation-delay: 1s;
+}
+
+.magic-particles span:nth-child(3) {
+    left: 55%;
+    top: 30%;
+    animation-delay: 2s;
+}
+
+.magic-particles span:nth-child(4) {
+    left: 75%;
+    top: 65%;
+    animation-delay: 3s;
+}
+
+.magic-particles span:nth-child(5) {
+    left: 90%;
+    top: 25%;
+    animation-delay: 4s;
+}
+
+@keyframes floatMagic {
+
+    0%,100% {
+        transform: translateY(0);
+        opacity: .2;
+    }
+
+    50% {
+        transform: translateY(-25px);
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header {
+    position: relative;
+    z-index: 5;
+
+    min-height: 105px;
+
+    padding: 18px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            #080504,
+            #291507,
+            #0b0604
+        );
+
+    border-bottom: 2px solid var(--gold-dark);
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,.8),
+        inset 0 -1px 0 rgba(242,207,117,.2);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+
+    border: 2px solid var(--gold);
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+
+    color: var(--gold-light);
+
+    background:
+        radial-gradient(circle, #4b2c0d, #110804);
+
+    box-shadow:
+        0 0 15px rgba(217,164,65,.3),
+        inset 0 0 15px rgba(0,0,0,.8);
+}
+
+.brand h1 {
+    font-family: Cinzel, serif;
+
+    color: var(--gold-light);
+
+    font-size: 27px;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 10px rgba(242,207,117,.25);
+}
+
+.brand p {
+    color: #c9b88e;
+
+    margin-top: 3px;
+
+    font-size: 14px;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-card {
+    padding: 10px 18px;
+
+    border: 1px solid #80551d;
+
+    background: rgba(32,17,7,.85);
+
+    border-radius: 8px;
+
+    color: #e6ca87;
+}
+
+.owl {
+    font-size: 35px;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.main {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns: 220px 1fr;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    min-height: calc(100vh - 105px);
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    padding: 28px 18px;
+
+    border-right: 1px solid #604019;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(31,16,8,.96),
+            rgba(10,6,4,.96)
+        );
+}
+
+.sidebar-title {
+    font-family: Cinzel, serif;
+
+    text-align: center;
+
+    color: var(--gold-light);
+
+    margin-bottom: 20px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #604019;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    margin-bottom: 8px;
+}
+
+.menu button {
+    width: 100%;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #d5c29b;
+
+    padding: 12px 13px;
+
+    text-align: left;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: .25s;
+}
+
+.menu button:hover,
+.menu button.active {
+    color: #ffe29a;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(116,72,20,.55),
+            rgba(60,31,8,.25)
+        );
+
+    border-color: #79521d;
+
+    box-shadow:
+        inset 3px 0 0 var(--gold);
+}
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.content {
+    padding: 28px 30px 50px;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(95,57,20,.15),
+            transparent 55%
+        );
+}
+
+.page-title {
+    font-family: Cinzel, serif;
+
+    font-size: 28px;
+
+    color: var(--gold-light);
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    text-shadow: 0 0 12px rgba(242,207,117,.25);
+}
+
+.page-title::before,
+.page-title::after {
+    content: " ✦ ";
+
+    color: var(--gold);
+}
+
+/* =========================================================
+   CONTROLS
+   ========================================================= */
+
+.controls {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    padding: 15px;
+
+    margin-bottom: 28px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #39200d,
+            #1a0c05
+        );
+
+    border: 1px solid #81571e;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.45),
+        inset 0 0 20px rgba(0,0,0,.35);
+}
+
+.controls input,
+.controls select {
+    height: 44px;
+
+    border: 1px solid #8d6427;
+
+    background: #ead7ad;
+
+    color: #30200f;
+
+    border-radius: 6px;
+
+    padding: 0 14px;
+
+    font-family: inherit;
+
+    outline: none;
+}
+
+.controls input {
+    flex: 1;
+
+    min-width: 220px;
+}
+
+.controls input:focus,
+.controls select:focus {
+    box-shadow: 0 0 0 2px rgba(217,164,65,.3);
+}
+
+.magic-btn {
+    border: 1px solid #b57a28;
+
+    background:
+        linear-gradient(
+            180deg,
+            #8b5c1d,
+            #4d2c0c
+        );
+
+    color: #ffe9a6;
+
+    border-radius: 6px;
+
+    padding: 0 18px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: .2s;
+}
+
+.magic-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.5),
+        0 0 10px rgba(217,164,65,.2);
+}
+
+/* =========================================================
+   BOOKSHELF
+   ========================================================= */
+
+.shelf {
+    position: relative;
+
+    padding: 30px 25px 45px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(175px, 1fr));
+
+    gap: 35px 25px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #211006,
+            #3c200e,
+            #211006
+        );
+
+    border: 12px solid #180c05;
+
+    border-radius: 4px;
+
+    box-shadow:
+        inset 0 0 35px rgba(0,0,0,.9),
+        0 10px 30px rgba(0,0,0,.7);
+}
+
+.shelf::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 15px;
+
+    height: 16px;
+
+    background:
+        linear-gradient(
+            #6a421b,
+            #241105
+        );
+
+    box-shadow:
+        0 5px 10px #000;
+}
+
+/* =========================================================
+   BOOK CARD
+   ========================================================= */
+
+.book-card {
+    position: relative;
+
+    min-height: 270px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    transition:
+        transform .3s,
+        filter .3s;
+}
+
+.book-card:hover {
+    transform:
+        translateY(-12px)
+        rotate(-1deg);
+
+    filter:
+        drop-shadow(0 10px 12px rgba(0,0,0,.8))
+        drop-shadow(0 0 8px rgba(217,164,65,.25));
+}
+
+/* book itself */
+
+.book-cover {
+    position: relative;
+
+    width: 145px;
+
+    height: 190px;
+
+    border-radius: 4px 9px 9px 4px;
+
+    border: 2px solid #5d3a16;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 15px;
+
+    overflow: hidden;
+
+    color: #edcf80;
+
+    font-family: Cinzel, "Noto Serif Thai", serif;
+
+    font-weight: 600;
+
+    box-shadow:
+        8px 8px 0 #120904,
+        12px 12px 15px rgba(0,0,0,.6),
+
+        inset 5px 0 0 rgba(255,255,255,.05),
+
+        inset -5px 0 15px rgba(0,0,0,.5);
+}
+
+.book-cover::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 8px;
+
+    border: 1px solid #b18136;
+
+    pointer-events: none;
+}
+
+.book-cover::after {
+    content: "✦";
+
+    position: absolute;
+
+    top: 15px;
+
+    font-size: 20px;
+
+    color: #e8c66e;
+}
+
+.book-cover .symbol {
+    display: block;
+
+    font-size: 43px;
+
+    margin-bottom: 15px;
+
+    color: #dcb35e;
+}
+
+/* Different book colors */
+
+.book-red {
+    background:
+        linear-gradient(
+            135deg,
+            #5d1811,
+            #270805
+        );
+}
+
+.book-green {
+    background:
+        linear-gradient(
+            135deg,
+            #173e2d,
+            #071c13
+        );
+}
+
+.book-blue {
+    background:
+        linear-gradient(
+            135deg,
+            #163b50,
+            #071620
+        );
+}
+
+.book-purple {
+    background:
+        linear-gradient(
+            135deg,
+            #43204f,
+            #190a21
+        );
+}
+
+.book-brown {
+    background:
+        linear-gradient(
+            135deg,
+            #65401b,
+            #281508
+        );
+}
+
+.book-info {
+    width: 155px;
+
+    text-align: center;
+
+    margin-top: 18px;
+
+    color: #f1d48b;
+}
+
+.book-title {
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.book-date {
+    color: #a99672;
+
+    font-size: 11px;
+
+    margin-top: 5px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.quote {
+    text-align: center;
+
+    margin-top: 35px;
+
+    color: #c4a86e;
+
+    font-family: Cinzel, "Noto Serif Thai", serif;
+
+    font-size: 14px;
+}
+
+.quote::before {
+    content: "✦ ";
+}
+
+.quote::after {
+    content: " ✦";
+}
+
+/* =========================================================
+   VIEWER
+   ========================================================= */
+
+#viewer-section {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            circle,
+            #33200e,
+            #080504 70%
+        );
+}
+
+/* toolbar */
+
+.toolbar {
+    min-height: 65px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #100805,
+            #39200d,
+            #100805
+        );
+
+    border-bottom: 1px solid #936628;
+
+    box-shadow: 0 4px 15px #000;
+
+    flex-wrap: wrap;
+}
+
+.current-title {
+    font-family: Cinzel, "Noto Serif Thai", serif;
+
+    color: #f2cf75;
+
+    font-size: 17px;
+
+    margin-right: auto;
+}
+
+.tool-btn {
+    border: 1px solid #72501e;
+
+    background: #251408;
+
+    color: #e7ce91;
+
+    padding: 8px 12px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+}
+
+.tool-btn:hover,
+.tool-btn.active {
+    background:
+        linear-gradient(
+            #8a5d20,
+            #4b2b0d
+        );
+
+    color: #fff0b8;
+
+    border-color: #d3a348;
+}
+
+.close-btn {
+    background:
+        linear-gradient(
+            #8f2418,
+            #481008
+        ) !important;
+
+    color: #ffd2c9 !important;
+
+    border-color: #a13d30 !important;
+}
+
+/* viewer */
+
+.viewer-body {
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: auto;
+
+    padding: 35px;
+}
+
+.document-page {
+    position: relative;
+
+    width: 700px;
+
+    min-height: 850px;
+
+    padding: 55px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #f8e9c8,
+            #d8bb84
+        );
+
+    color: #352414;
+
+    box-shadow:
+        0 0 35px rgba(0,0,0,.8),
+        0 0 10px rgba(220,174,74,.2);
+
+    border: 8px double #855d26;
+
+    overflow: hidden;
+}
+
+.document-page::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 20px;
+
+    border: 1px solid #ad8548;
+
+    pointer-events: none;
+}
+
+.document-content {
+    position: relative;
+
+    z-index: 2;
+}
+
+.document-content h2 {
+    font-family: Cinzel, "Noto Serif Thai", serif;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    color: #5d3513;
+}
+
+.document-content p {
+    line-height: 2;
+
+    margin-bottom: 18px;
+}
+
+.spell {
+    margin: 30px auto;
+
+    text-align: center;
+
+    font-family: Cinzel, serif;
+
+    font-size: 25px;
+
+    color: #774512;
+}
+
+.magic-symbol {
+    font-size: 70px;
+
+    text-align: center;
+
+    color: #95621d;
+
+    margin: 20px;
+}
+
+/* =========================================================
+   CANVAS
+   ========================================================= */
+
+canvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    cursor: crosshair;
+
+    z-index: 5;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width: 900px) {
+
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    header {
+        padding: 15px 20px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .logo {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+    }
+
+    .user-card {
+        display: none;
+    }
+
+    .content {
+        padding: 20px 12px;
+    }
+
+    .shelf {
+        padding: 25px 15px 40px;
+
+        grid-template-columns:
+            repeat(auto-fill, minmax(140px, 1fr));
+
+        gap: 30px 12px;
+    }
+
+    .book-cover {
+        width: 120px;
+        height: 165px;
+    }
+
+    .book-info {
+        width: 130px;
+    }
+
+    .document-page {
+        width: 650px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     MAGIC PARTICLES
+     ========================================================= -->
+
+<div class="magic-particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header>
+
+    <div class="brand">
+
+        <div class="logo">
+            🪄
+        </div>
+
+        <div>
+            <h1>
+                ระบบชั้นหนังสือออนไลน์
+            </h1>
+
+            <p>
+                ✦ ห้องเรียนดิจิทัล ✦
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="user-area">
+
+        <div class="user-card">
+            🦉 ยินดีต้อนรับ<br>
+            <strong>คุณครูผู้วิเศษทุกท่าน</strong>
+        </div>
+
+        <div class="owl">
+            🦉
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+     ========================================================= -->
+
+<div class="main">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            หมวดหมู่
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <button class="active"
+                    onclick="filterBooks('all')">
+                    ✦ หนังสือทั้งหมด
+                </button>
+            </li>
+
+            <li>
+                <button onclick="filterBooks('math')">
+                    🪄 คณิตศาสตร์
+                </button>
+            </li>
+
+            <li>
+                <button onclick="filterBooks('science')">
+                    ⚗️ วิทยาศาสตร์
+                </button>
+            </li>
+
+            <li>
+                <button onclick="filterBooks('english')">
+                    📖 ภาษาอังกฤษ
+                </button>
+            </li>
+
+            <li>
+                <button onclick="filterBooks('magic')">
+                    🔮 สังคมศึกษา
+                </button>
+            </li>
+
+            <li>
+                <button onclick="filterBooks('history')">
+                    🏰 ประวัติศาสตร์
+                </button>
+            </li>
+
+            <li>
+                <button onclick="filterBooks('art')">
+                    🌿 ศิลปะ
+                </button>
+            </li>
+
+        </ul>
+
+
+        <div style="
+            margin-top:50px;
+            text-align:center;
+            color:#987d4f;
+            font-size:12px;
+        ">
+
+            ✦
+
+            <br><br>
+
+            ความรู้คือเวทมนตร์<br>
+            ที่ยิ่งใหญ่ที่สุด
+
+            <br><br>
+
+            🪄
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENT -->
+
+    <main class="content">
+
+        <h2 class="page-title">
+            ชั้นหนังสือมหัศจรรย์
+        </h2>
+
+
+        <!-- SEARCH -->
+
+        <div class="controls">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔎 ค้นหาชื่อหนังสือ..."
+                onkeyup="searchBooks()"
+            >
+
+            <select id="categorySelect"
+                    onchange="filterBooks(this.value)">
+
+                <option value="all">
+                    ทุกหมวดหมู่
+                </option>
+
+                <option value="math">
+                    คณิตศาสตร์
+                </option>
+
+                <option value="science">
+                    วิทยาศาสตร์
+                </option>
+
+                <option value="english">
+                    ภาษาอังกฤษ
+                </option>
+
+                <option value="magic">
+                    สังคมศึกษา
+                </option>
+
+                <option value="history">
+                    ประวัติศาสตร์
+                </option>
+
+                <option value="art">
+                    ศิลปะ
+                </option>
+
+            </select>
+
+
+            <button
+                class="magic-btn"
+                onclick="document.getElementById('pdf-upload').click()">
+
+                🪶 อัปโหลดหนังสือ PDF
+
+            </button>
+
+            <input
+                type="file"
+                id="pdf-upload"
+                accept="application/pdf"
+                style="display:none"
+                onchange="uploadPDF(event)"
+            >
+
+        </div>
+
+
+        <!-- BOOKSHELF -->
+
+        <div class="shelf" id="bookShelf">
+
+
+            <!-- BOOK 1 -->
+
+            <div class="book-card"
+                 data-category="math"
+                 data-title="คณิตศาสตร์ ม.1"
+                 onclick="openViewer('คณิตศาสตร์ ม.1')">
+
+                <div class="book-cover book-blue">
+
+                    <div>
+                        <div class="symbol">∑</div>
+                        คณิตศาสตร์
+                    </div>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        คณิตศาสตร์ ม.1
+                    </div>
+
+                    <div class="book-date">
+                        18 พ.ค. 2567
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK 2 -->
+
+            <div class="book-card"
+                 data-category="science"
+                 data-title="วิทยาศาสตร์ ม.2"
+                 onclick="openViewer('วิทยาศาสตร์ ม.2')">
+
+                <div class="book-cover book-green">
+
+                    <div>
+                        <div class="symbol">⚗</div>
+                        วิทยาศาสตร์
+                    </div>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        วิทยาศาสตร์ ม.2
+                    </div>
+
+                    <div class="book-date">
+                        16 พ.ค. 2567
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK 3 -->
+
+            <div class="book-card"
+                 data-category="magic"
+                 data-title="คาถาพื้นฐาน"
+                 onclick="openViewer('คาถาพื้นฐาน')">
+
+                <div class="book-cover book-purple">
+
+                    <div>
+                        <div class="symbol">✦</div>
+                        คาถาพื้นฐาน
+                    </div>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        คาถาพื้นฐาน
+                    </div>
+
+                    <div class="book-date">
+                        14 พ.ค. 2567
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK 4 -->
+
+            <div class="book-card"
+                 data-category="history"
+                 data-title="ประวัติศาสตร์เวทมนตร์"
+                 onclick="openViewer('ประวัติศาสตร์เวทมนตร์')">
+
+                <div class="book-cover book-brown">
+
+                    <div>
+                        <div class="symbol">🏰</div>
+                        ประวัติศาสตร์
+                    </div>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        ประวัติศาสตร์เวทมนตร์
+                    </div>
+
+                    <div class="book-date">
+                        14 พ.ค. 2567
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK 5 -->
+
+            <div class="book-card"
+                 data-category="english"
+                 data-title="ภาษาอังกฤษ"
+                 onclick="openViewer('ภาษาอังกฤษ')">
+
+                <div class="book-cover book-red">
+
+                    <div>
+                        <div class="symbol">A</div>
+                        ภาษาอังกฤษ
+                    </div>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        ภาษาอังกฤษ
+                    </div>
+
+                    <div class="book-date">
+                        12 พ.ค. 2567
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK 6 -->
+
+            <div class="book-card"
+                 data-category="science"
+                 data-title="พืชศาสตร์เวทมนตร์"
+                 onclick="openViewer('พืชศาสตร์เวทมนตร์')">
+
+                <div class="book-cover book-green">
+
+                    <div>
+                        <div class="symbol">🌿</div>
+                        พืชศาสตร์
+                    </div>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        พืชศาสตร์เวทมนตร์
+                    </div>
+
+                    <div class="book-date">
+                        10 พ.ค. 2567
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK 7 -->
+
+            <div class="book-card"
+                 data-category="art"
+                 data-title="ศิลปะแห่งเวทมนตร์"
+                 onclick="openViewer('ศิลปะแห่งเวทมนตร์')">
+
+                <div class="book-cover book-purple">
+
+                    <div>
+                        <div class="symbol">✒</div>
+                        ศิลปะแห่งเวทมนตร์
+                    </div>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        ศิลปะแห่งเวทมนตร์
+                    </div>
+
+                    <div class="book-date">
+                        8 พ.ค. 2567
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK 8 -->
+
+            <div class="book-card"
+                 data-category="magic"
+                 data-title="ดาราศาสตร์เวทมนตร์"
+                 onclick="openViewer('ดาราศาสตร์เวทมนตร์')">
+
+                <div class="book-cover book-blue">
+
+                    <div>
+                        <div class="symbol">☾</div>
+                        ดาราศาสตร์
+                    </div>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        ดาราศาสตร์เวทมนตร์
+                    </div>
+
+                    <div class="book-date">
+                        7 พ.ค. 2567
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="quote">
+            ความพยายามวันนี้ คือเวทมนตร์ของความสำเร็จในวันพรุ่งนี้
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     PDF / CLASSROOM VIEWER
+     ========================================================= -->
+
+<div id="viewer-section">
+
+
+    <!-- TOOLBAR -->
+
+    <div class="toolbar">
+
+        <span
+            id="current-book-title"
+            class="current-title">
+
+            หนังสือ
+
+        </span>
+
+
+        <button
+            class="tool-btn active"
+            id="btn-pen"
+            onclick="setMode('pen')">
+
+            ✏️ ปากกา
+
+        </button>
+
+
+        <button
+            class="tool-btn"
+            id="btn-eraser"
+            onclick="setMode('eraser')">
+
+            🧹 ยางลบ
+
+        </button>
+
+
+        <label>
+            สี
+        </label>
+
+        <input
+            type="color"
+            id="color-picker"
+            value="#8b0000"
+        >
+
+
+        <label>
+            ขนาด
+        </label>
+
+        <input
+            type="range"
+            id="brush-size"
+            min="1"
+            max="25"
+            value="3"
+        >
+
+
+        <button
+            class="tool-btn"
+            onclick="clearCanvas()">
+
+            🗑️ ล้าง
+
+        </button>
+
+
+        <button
+            class="tool-btn close-btn"
+            onclick="closeViewer()">
+
+            ✕ ปิดหนังสือ
+
+        </button>
+
+    </div>
+
+
+    <!-- DOCUMENT -->
+
+    <div class="viewer-body">
+
+        <div
+            class="document-page"
+            id="document-page">
+
+            <div class="document-content">
+
+                <div class="magic-symbol">
+                    ✦
+                </div>
+
+                <h2>
+                    บทที่ 1 : คาถาพื้นฐาน
+                </h2>
+
+                <p>
+                    เวทมนตร์คือศาสตร์แห่งการเรียนรู้
+                    การใช้ความรู้ ความเข้าใจ และสมาธิ
+                    เพื่อสร้างผลลัพธ์ตามความต้องการ
+                </p>
+
+                <p>
+                    ผู้เรียนจะต้องฝึกฝนอย่างสม่ำเสมอ
+                    ศึกษาคาถาอย่างละเอียด
+                    และใช้ความรู้ด้วยความรับผิดชอบ
+                </p>
+
+                <div class="spell">
+                    ✨ Lumos ✨
+                </div>
+
+                <p>
+                    คาถาแห่งแสงสว่าง
+                    ให้ผู้เรียนชูไม้กายสิทธิ์ขึ้น
+                    ตั้งสมาธิ แล้วกล่าวว่า
+                </p>
+
+                <div class="spell">
+                    "Lumos!"
+                </div>
+
+                <div class="magic-symbol">
+                    ⚜
+                </div>
+
+            </div>
+
+
+            <!-- DRAWING CANVAS -->
+
+            <canvas
+                id="paintCanvas">
+            </canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   BOOK VIEWER
+   ========================================================= */
+
+function openViewer(title) {
+
+    document.getElementById(
+        "current-book-title"
+    ).innerText = title;
+
+    document.getElementById(
+        "viewer-section"
+    ).style.display = "flex";
+
+    resizeCanvas();
+}
+
+
+function closeViewer() {
+
+    document.getElementById(
+        "viewer-section"
+    ).style.display = "none";
+}
+
+
+/* =========================================================
+   CANVAS DRAWING
+   ========================================================= */
+
+const canvas =
+    document.getElementById("paintCanvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+let isDrawing = false;
+
+let mode = "pen";
+
+
+function resizeCanvas() {
+
+    const page =
+        document.getElementById("document-page");
+
+    canvas.width =
+        page.clientWidth;
+
+    canvas.height =
+        page.clientHeight;
+}
+
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+function setMode(newMode) {
+
+    mode = newMode;
+
+    document
+        .getElementById("btn-pen")
+        .classList.remove("active");
+
+    document
+        .getElementById("btn-eraser")
+        .classList.remove("active");
+
+
+    if (mode === "pen") {
+
+        document
+            .getElementById("btn-pen")
+            .classList.add("active");
+
+    } else {
+
+        document
+            .getElementById("btn-eraser")
+            .classList.add("active");
+
+    }
+}
+
+
+function getPosition(e) {
+
+    const rect =
+        canvas.getBoundingClientRect();
+
+    return {
+
+        x:
+            (e.clientX - rect.left)
+            * (canvas.width / rect.width),
+
+        y:
+            (e.clientY - rect.top)
+            * (canvas.height / rect.height)
+
+    };
+}
+
+
+function startDrawing(e) {
+
+    isDrawing = true;
+
+    const pos =
+        getPosition(e);
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        pos.x,
+        pos.y
+    );
+}
+
+
+function stopDrawing() {
+
+    isDrawing = false;
+
+    ctx.beginPath();
+}
+
+
+function draw(e) {
+
+    if (!isDrawing)
+        return;
+
+    const pos =
+        getPosition(e);
+
+
+    const color =
+        document.getElementById(
+            "color-picker"
+        ).value;
+
+
+    const size =
+        document.getElementById(
+            "brush-size"
+        ).value;
+
+
+    ctx.lineWidth =
+        size;
+
+    ctx.lineCap = "round";
+
+
+    if (mode === "eraser") {
+
+        ctx.globalCompositeOperation =
+            "destination-out";
+
+    } else {
+
+        ctx.globalCompositeOperation =
+            "source-over";
+
+        ctx.strokeStyle =
+            color;
+
+    }
+
+
+    ctx.lineTo(
+        pos.x,
+        pos.y
+    );
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        pos.x,
+        pos.y
+    );
+}
+
+
+/* Mouse */
+
+canvas.addEventListener(
+    "mousedown",
+    startDrawing
+);
+
+canvas.addEventListener(
+    "mousemove",
+    draw
+);
+
+canvas.addEventListener(
+    "mouseup",
+    stopDrawing
+);
+
+canvas.addEventListener(
+    "mouseleave",
+    stopDrawing
+);
+
+
+/* Touch */
+
+canvas.addEventListener(
+    "touchstart",
+    function(e) {
+
+        e.preventDefault();
+
+        startDrawing(
+            e.touches[0]
+        );
+
+    }
+);
+
+canvas.addEventListener(
+    "touchmove",
+    function(e) {
+
+        e.preventDefault();
+
+        draw(
+            e.touches[0]
+        );
+
+    }
+);
+
+canvas.addEventListener(
+    "touchend",
+    stopDrawing
+);
+
+
+function clearCanvas() {
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+function searchBooks() {
+
+    const keyword =
+        document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+    const books =
+        document.querySelectorAll(
+            ".book-card"
+        );
+
+    books.forEach(book => {
+
+        const title =
+            book.dataset.title
+                .toLowerCase();
+
+        if (
+            title.includes(keyword)
+        ) {
+
+            book.style.display =
+                "flex";
+
+        } else {
+
+            book.style.display =
+                "none";
+
+        }
+
+    });
+}
+
+
+/* =========================================================
+   FILTER
+   ========================================================= */
+
+function filterBooks(category) {
+
+    const books =
+        document.querySelectorAll(
+            ".book-card"
+        );
+
+    books.forEach(book => {
+
+        if (
+            category === "all" ||
+            book.dataset.category === category
+        ) {
+
+            book.style.display =
+                "flex";
+
+        } else {
+
+            book.style.display =
+                "none";
+
+        }
+
+    });
+
+
+    document
+        .getElementById(
+            "categorySelect"
+        ).value = category;
+}
+
+
+/* =========================================================
+   PDF UPLOAD
+   ========================================================= */
+
+function uploadPDF(event) {
+
+    const file =
+        event.target.files[0];
+
+    if (!file)
+        return;
+
+
+    if (
+        file.type !==
+        "application/pdf"
+    ) {
+
+        alert(
+            "กรุณาเลือกไฟล์ PDF"
+        );
+
+        return;
+    }
+
+
+    const bookName =
+        file.name.replace(
+            ".pdf",
+            ""
+        );
+
+
+    alert(
+        "✨ อัปโหลดหนังสือ \"" +
+        bookName +
+        "\" เรียบร้อยแล้ว"
+    );
+
+
+    /*
+       หมายเหตุ:
+       โค้ดส่วนนี้เป็น UI สำหรับรับไฟล์
+       หากต้องการเปิด PDF จริง
+       สามารถต่อด้วย PDF.js ได้
+    */
+}
+
+
+/* =========================================================
+   KEYBOARD
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(e) {
+
+        if (
+            e.key === "Escape"
+        ) {
+
+            closeViewer();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
